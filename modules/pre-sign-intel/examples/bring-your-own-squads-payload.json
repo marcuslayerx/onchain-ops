@@ -1,0 +1,25 @@
+{
+  "multisig": "YourSquadsMultisigAddress",
+  "proposalId": "example-squads-proposal-id",
+  "cluster": "mainnet-beta",
+  "creator": "CreatorWallet1111111111111111111111111111111",
+  "createdAt": "2026-04-02T00:00:00Z",
+  "instructions": [
+    {
+      "programId": "11111111111111111111111111111111",
+      "parsed": {
+        "type": "transfer",
+        "info": {
+          "source": "Vault111111111111111111111111111111111111",
+          "destination": "Destination11111111111111111111111111111111",
+          "lamports": "1000000"
+        }
+      },
+      "accounts": [
+        {
+          "pubkey": "Destination11111111111111111111111111111111"
+        }
+      ]
+    }
+  ]
+}

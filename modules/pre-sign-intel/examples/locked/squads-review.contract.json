@@ -1,0 +1,92 @@
+{
+  "provenance": {
+    "source_system": "squads",
+    "source_id": "sqds-proposal-77",
+    "source_url": null,
+    "proposer": null,
+    "created_at": null,
+    "raw": {}
+  },
+  "intent": {
+    "title": "squads proposal",
+    "chain_family": "solana",
+    "network": "mainnet-beta",
+    "account_address": "SMPLMultisig1111111111111111111111111111111",
+    "summary_hint": null
+  },
+  "actions": [
+    {
+      "kind": "transfer",
+      "target_address": "OpsWallet11111111111111111111111111111111",
+      "target_label": "system_program",
+      "description": "Solana instruction transfer against OpsWallet11111111111111111111111111111111",
+      "value_display": null,
+      "function_signature": "transfer",
+      "asset_deltas": [
+        {
+          "asset_symbol": "SOL",
+          "asset_address": null,
+          "direction": "out",
+          "amount_display": "1250000000",
+          "raw_amount": "1250000000"
+        }
+      ],
+      "metadata": {
+        "target_display": "Example Ops Wallet (operations_destination) · OpsWallet11111111111111111111111111111111",
+        "target_trust_hint": "System transfer is straightforward structurally; trust still depends on destination and amount.",
+        "role_hints": [
+          "native SOL movement",
+          "known native transfer program: Solana System Program",
+          "known operations destination: Example Ops Wallet"
+        ],
+        "action_fingerprint": "transfer|11111111111111111111111111111111|OpsWallet11111111111111111111111111111111|transfer"
+      }
+    }
+  ],
+  "summary": {
+    "headline": "Squads proposal for SMPLMultisig1111111111111111111111111111111: sensitive action(s) require elevated review",
+    "short_explanation": "squads proposal on mainnet-beta for SMPLMultisig1111111111111111111111111111111 expands into 3 action(s): 1 permission_change, 1 transfer, 1 upgrade.",
+    "reviewer_notes": []
+  },
+  "risk_findings": [
+    {
+      "code": "SENSITIVE_PRIVILEGE_CHANGE",
+      "severity": "high",
+      "title": "Sensitive privilege or upgrade action detected",
+      "rationale": "Permission changes and upgrades can permanently alter treasury control or protocol behavior.",
+      "evidence": {},
+      "remediation": "Require explicit reviewer confirmation of authority scope, implementation legitimacy, and rollback plan."
+    }
+  ],
+  "checklist": [
+    {
+      "code": "VERIFY_AUTHORITY_AND_ROLLBACK",
+      "prompt": "Validate authority scope, upgrade path, and rollback/recovery assumptions for sensitive admin actions.",
+      "required": true,
+      "linked_risk_codes": [
+        "SENSITIVE_PRIVILEGE_CHANGE"
+      ]
+    }
+  ],
+  "parse_warnings": [],
+  "ambiguity_signals": [
+    {
+      "code": "BATCH_REVIEW_REQUIRED",
+      "message": "Squads proposal contains multiple instructions; signer confidence depends on verifying sequence and cross-instruction dependencies."
+    },
+    {
+      "code": "SOLANA_UPGRADE_TRUST_UNVERIFIED",
+      "message": "Upgradeable program action detected; verify program data account, authority, and release provenance before signing."
+    },
+    {
+      "code": "AUTHORITY_SCOPE_UNVERIFIED",
+      "message": "Authority mutation detected; verify threshold changes, signer scope, and emergency rollback assumptions."
+    }
+  ],
+  "confidence": {
+    "level": "medium",
+    "score": 57,
+    "rationale": "Confidence is medium (57/100): signer review still depends on resolving 3 ambiguity signal(s): BATCH_REVIEW_REQUIRED, SOLANA_UPGRADE_TRUST_UNVERIFIED, AUTHORITY_SCOPE_UNVERIFIED.",
+    "signer_guidance": "Use this report as a starting point only; manually verify sensitive targets, decoded intent, and execution ordering before signing."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "multisig": "SqAmbiguous111111111111111111111111111111",
+  "proposalId": "sqds-ambiguous-1",
+  "cluster": "mainnet-beta",
+  "instructions": [
+    {
+      "programId": null,
+      "accounts": []
+    },
+    "skip-me"
+  ]
+}

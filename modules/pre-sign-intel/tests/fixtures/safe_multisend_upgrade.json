@@ -1,0 +1,63 @@
+{
+  "safe": "0xA11CE0000000000000000000000000000000SAFE",
+  "safeTxHash": "0xsafe-multisend-upgrade",
+  "nonce": 42,
+  "to": "0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761",
+  "value": "0",
+  "data": "0x8d80ff0a",
+  "operation": 1,
+  "safeTxGas": "185000",
+  "chainId": "1",
+  "submissionDate": "2026-04-02T12:00:00Z",
+  "proposer": { "value": "0xDeaDbeefdEAdbeefdEadbEEFdeadbeEFdEaDbeeF" },
+  "confirmations": [
+    { "owner": "0xOwner1" },
+    { "owner": "0xOwner2" }
+  ],
+  "dataDecoded": {
+    "method": "multiSend",
+    "parameters": [
+      {
+        "name": "transactions",
+        "type": "bytes",
+        "valueDecoded": [
+          {
+            "operation": 0,
+            "to": "0xProxyAdmin00000000000000000000000000000001",
+            "value": "0",
+            "dataDecoded": {
+              "method": "upgradeTo",
+              "parameters": [
+                { "name": "newImplementation", "value": "0xImpl000000000000000000000000000000000042" }
+              ]
+            }
+          },
+          {
+            "operation": 0,
+            "to": "0xToken000000000000000000000000000000000001",
+            "value": "0",
+            "dataDecoded": {
+              "method": "transfer",
+              "parameters": [
+                { "name": "to", "value": "0xVendor0000000000000000000000000000000001" },
+                { "name": "value", "value": "2500000000" }
+              ]
+            }
+          },
+          {
+            "operation": 0,
+            "to": "0xGovernor000000000000000000000000000000001",
+            "value": "0",
+            "dataDecoded": {
+              "method": "castVote",
+              "parameters": [
+                { "name": "proposalId", "value": "19" },
+                { "name": "support", "value": "1" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

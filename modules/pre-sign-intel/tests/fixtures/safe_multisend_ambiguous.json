@@ -1,0 +1,20 @@
+{
+  "safe": "0xB10C00000000000000000000000000000000SAFE",
+  "safeTxHash": "0xsafe-multisend-ambiguous",
+  "nonce": 99,
+  "to": "0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761",
+  "value": "0",
+  "data": "0x8d80ff0a",
+  "operation": 1,
+  "safeTxGas": "0",
+  "chainId": "1",
+  "dataDecoded": {
+    "method": "multiSend",
+    "parameters": [
+      {
+        "name": "transactions",
+        "valueDecoded": "not-a-list"
+      }
+    ]
+  }
+}

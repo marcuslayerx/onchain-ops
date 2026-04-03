@@ -1,0 +1,29 @@
+{
+  "safe": "0xYourSafeAddress",
+  "safeTxHash": "0xexample-safe-proposal-id",
+  "nonce": 1,
+  "to": "0xTargetContractOrRecipient",
+  "value": "0",
+  "data": "0x",
+  "operation": 0,
+  "safeTxGas": "0",
+  "chainId": "1",
+  "submissionDate": "2026-04-02T00:00:00Z",
+  "proposer": {
+    "value": "0xProposerAddress"
+  },
+  "confirmations": [],
+  "dataDecoded": {
+    "method": "transfer",
+    "parameters": [
+      {
+        "name": "to",
+        "value": "0xRecipientAddress"
+      },
+      {
+        "name": "value",
+        "value": "1000000"
+      }
+    ]
+  }
+}

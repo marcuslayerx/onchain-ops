@@ -1,0 +1,80 @@
+{
+  "provenance": {
+    "source_system": "safe",
+    "source_id": "0xsafe-multisend-upgrade",
+    "source_url": null,
+    "proposer": null,
+    "created_at": null,
+    "raw": {}
+  },
+  "intent": {
+    "title": "safe proposal",
+    "chain_family": "evm",
+    "network": "1",
+    "account_address": "0xA11CE0000000000000000000000000000000SAFE",
+    "summary_hint": null
+  },
+  "actions": [
+    {
+      "kind": "upgrade",
+      "target_address": "0xProxyAdmin00000000000000000000000000000001",
+      "target_label": "implementation_or_proxy",
+      "description": "Batched Safe subcall invoking upgradeTo on 0xProxyAdmin00000000000000000000000000000001",
+      "value_display": "0",
+      "function_signature": "upgradeTo",
+      "asset_deltas": [],
+      "metadata": {
+        "target_display": "Example ProxyAdmin (proxy_admin) · 0xProxyAdmin00000000000000000000000000000001",
+        "target_trust_hint": "Approve only after independent verification of proxy/admin ownership and new implementation provenance.",
+        "role_hints": [
+          "upgrade path touching proxy/admin surface",
+          "known proxy admin: Example ProxyAdmin",
+          "new implementation address supplied"
+        ],
+        "action_fingerprint": "upgrade|0xProxyAdmin00000000000000000000000000000001|upgradeTo|0"
+      }
+    }
+  ],
+  "summary": {
+    "headline": "Safe proposal for 0xA11CE0000000000000000000000000000000SAFE: sensitive action(s) require elevated review",
+    "short_explanation": "safe proposal on 1 for 0xA11CE0000000000000000000000000000000SAFE expands into 3 action(s): 1 governance, 1 transfer, 1 upgrade.",
+    "reviewer_notes": []
+  },
+  "risk_findings": [
+    {
+      "code": "SENSITIVE_PRIVILEGE_CHANGE",
+      "severity": "high",
+      "title": "Sensitive privilege or upgrade action detected",
+      "rationale": "Permission changes and upgrades can permanently alter treasury control or protocol behavior.",
+      "evidence": {},
+      "remediation": "Require explicit reviewer confirmation of authority scope, implementation legitimacy, and rollback plan."
+    }
+  ],
+  "checklist": [
+    {
+      "code": "VERIFY_AUTHORITY_AND_ROLLBACK",
+      "prompt": "Validate authority scope, upgrade path, and rollback/recovery assumptions for sensitive admin actions.",
+      "required": true,
+      "linked_risk_codes": [
+        "SENSITIVE_PRIVILEGE_CHANGE"
+      ]
+    }
+  ],
+  "parse_warnings": [],
+  "ambiguity_signals": [
+    {
+      "code": "BATCH_REVIEW_REQUIRED",
+      "message": "Safe transaction expands into multiple sub-actions; review the full bundle and ordering, not just one decoded call."
+    },
+    {
+      "code": "UPGRADE_TRUST_UNVERIFIED",
+      "message": "Upgrade-like action detected without a trusted implementation annotation; signer must verify implementation provenance manually."
+    }
+  ],
+  "confidence": {
+    "level": "medium",
+    "score": 67,
+    "rationale": "Confidence is medium (67/100): signer review still depends on resolving 2 ambiguity signal(s): BATCH_REVIEW_REQUIRED, UPGRADE_TRUST_UNVERIFIED.",
+    "signer_guidance": "Use this report as a starting point only; manually verify sensitive targets, decoded intent, and execution ordering before signing."
+  }
+}

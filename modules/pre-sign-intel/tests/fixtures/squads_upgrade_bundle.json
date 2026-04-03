@@ -1,0 +1,50 @@
+{
+  "multisig": "SMPLMultisig1111111111111111111111111111111",
+  "proposalId": "sqds-proposal-77",
+  "cluster": "mainnet-beta",
+  "creator": "Creator1111111111111111111111111111111111",
+  "createdAt": "2026-04-02T12:30:00Z",
+  "instructions": [
+    {
+      "programId": "11111111111111111111111111111111",
+      "parsed": {
+        "type": "transfer",
+        "info": {
+          "source": "Vault111111111111111111111111111111111111",
+          "destination": "OpsWallet11111111111111111111111111111111",
+          "lamports": "1250000000"
+        }
+      },
+      "accounts": [
+        { "pubkey": "OpsWallet11111111111111111111111111111111" },
+        { "pubkey": "Vault111111111111111111111111111111111111" }
+      ]
+    },
+    {
+      "programId": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "parsed": {
+        "type": "upgrade",
+        "info": {
+          "programDataAccount": "ProgData111111111111111111111111111111111",
+          "bufferAccount": "Buffer11111111111111111111111111111111111"
+        }
+      },
+      "accounts": [
+        { "pubkey": "Program1111111111111111111111111111111111" },
+        { "pubkey": "ProgData111111111111111111111111111111111" }
+      ]
+    },
+    {
+      "programId": "SQDS4ep65T869z8u5wqf1xU8H2TAn3nq4pT7bOGovQS",
+      "parsed": {
+        "type": "setAuthority",
+        "info": {
+          "newAuthority": "NewAuth111111111111111111111111111111111"
+        }
+      },
+      "accounts": [
+        { "pubkey": "VaultAuthority1111111111111111111111111111" }
+      ]
+    }
+  ]
+}
