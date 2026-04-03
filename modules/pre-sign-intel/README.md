@@ -46,20 +46,6 @@ Every report includes:
 
 ---
 
-## Who this is for
-
-`pre-sign-intel` is built for:
-
-- multisig signers
-- treasury / protocol operators
-- governance reviewers
-- incident responders who need a fast first-pass read
-- internal tooling teams who want deterministic JSON handoff
-
-It is especially useful when batched execution, upgrade flows, or authority changes make the raw proposal hard to review safely.
-
----
-
 ## Trust model
 
 `pre-sign-intel` is a **review aid**, not an approval oracle.
@@ -84,7 +70,7 @@ Important trust cue: a local label is **context**, not proof. The renderer shows
 
 ---
 
-## Current RC capabilities
+## Current capabilities
 
 ### Connectors
 - **Safe (EVM)**
@@ -192,20 +178,17 @@ Repo-browsable canonical artifacts:
 
 ---
 
-## Project layout
+## Who this is for
 
-- `src/pre_sign_intel/connectors/`
-  - `safe.py`
-  - `squads.py`
-- `src/pre_sign_intel/domain/`
-  - `checklist.py`
-  - `confidence.py`
-  - `risk.py`
-  - `summarization.py`
-- `src/pre_sign_intel/pipeline/review.py`
-- `src/pre_sign_intel/cli.py`
-- `tests/fixtures/`
-- `tests/`
+`pre-sign-intel` is built for:
+
+- multisig signers
+- treasury / protocol operators
+- governance reviewers
+- incident responders who need a fast first-pass read
+- internal tooling teams who want deterministic JSON handoff
+
+It is especially useful when batched execution, upgrade flows, or authority changes make the raw proposal hard to review safely.
 
 ---
 
@@ -217,7 +200,7 @@ If you are preparing this module for teammates or external users, use this order
 2. run the Safe fixture
 3. run the ambiguous fixture
 4. export JSON with `--output`
-5. review [`ROADMAP.md`](./ROADMAP.md) for the remaining launch path
+5. open the locked example artifacts if you want to compare your output against the canonical samples
 
 This sequence teaches the core behavior early: not just “decode,” but also **“stop when uncertainty is too high.”**
 
@@ -233,18 +216,20 @@ Each action now tries to surface four signer-friendly anchors:
 
 ---
 
-## Release posture (RC)
+## Current scope
 
-This module is intentionally local-first and deterministic. It does **not** yet include:
-- source API clients,
-- deep protocol ABI/IDL decoding,
-- simulation backends,
-- policy engine integration,
-- live address intelligence.
+This module is intentionally local-first and deterministic. It currently focuses on:
+- local Safe and Squads payload review,
+- signer-facing markdown reports,
+- machine-readable JSON reports,
+- explicit ambiguity and confidence signaling,
+- role/label-based trust cues for faster review.
+
+It does **not** try to be a simulation engine, approval oracle, or full treasury platform.
 
 The report contract (`ReviewReport`) is stable and suitable for downstream integrations.
 
-See [`OUTPUT_CONTRACT.md`](./OUTPUT_CONTRACT.md) for stable field semantics (including confidence, trust cues, fingerprints, and escalation behavior).
+See [`OUTPUT_CONTRACT.md`](./OUTPUT_CONTRACT.md) for stable field semantics, including confidence, trust cues, fingerprints, and escalation behavior.
 
 ---
 
@@ -257,8 +242,8 @@ python -m pytest
 
 ---
 
-## Release notes + next steps
+## Further reading
 
-- See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the RC summary.
+- See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the release summary.
 - See [`PUBLIC_RELEASE_CHECKLIST.md`](./PUBLIC_RELEASE_CHECKLIST.md) for release packaging readiness.
-- See [`ROADMAP.md`](./ROADMAP.md) for the shortest path to public v1.
+- See [`ROADMAP.md`](./ROADMAP.md) for future hardening priorities.
